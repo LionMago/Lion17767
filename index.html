@@ -310,7 +310,12 @@ body:has(.portfolio-viewer[open]){overflow:hidden}
 
 </style>
   
-</head>
+<style id="portfolio-xat-layout-fix">
+:root{--xat-profile-menu-height:62px}
+.portfolio-viewer[open]{position:fixed;top:calc(var(--xat-profile-menu-height) + 6px);right:1vw;bottom:8px;left:1vw;width:auto;max-width:none;height:auto;max-height:none;margin:0}
+.portfolio-viewer.is-expanded[open]{top:var(--xat-profile-menu-height);right:0;bottom:0;left:0;width:auto;max-width:none;height:auto;max-height:none;margin:0;border-radius:0}
+@media(max-width:600px){:root{--xat-profile-menu-height:58px}.portfolio-viewer[open]{right:0;bottom:0;left:0;border:0;border-radius:0}}
+</style></head>
 <body>
   <!-- Versão estática legível preparada para GitHub Pages e xatframe. -->
   <main class="site-shell" id="site-shell">
@@ -436,7 +441,7 @@ function pausePortfolioRadio() {
 }
 
 function renderPortfolio() {
-  contentStage.innerHTML = `<div class="portfolio-hub"><header class="portfolio-heading"><p class="eyebrow"><span></span>CRIAÇÕES / LION</p><h1 tabindex="-1">Portfólio</h1><p>Três universos. A mesma vontade de criar.<br>Escolha um xatspace e entre na experiência.</p></header><div class="portfolio-grid">${xatspaceProjects.map(project => `<article class="portfolio-card"><div class="portfolio-art"><img src="${project.image}" alt="" loading="lazy"><span>${project.category}</span></div><div class="portfolio-copy"><h2>${project.title}</h2><p>${project.description}</p><div class="portfolio-actions"><button type="button" data-preview="${project.id}" aria-label="Explorar ${project.title}">Explorar <span aria-hidden="true">→</span></button><a href="portfolio/${project.id}/index.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${project.title} em outra aba">Abrir em outra aba ↗</a></div></div></article>`).join('')}</div><p class="portfolio-note">Criado por Lion · Escolha um universo, descubra cada detalhe.</p></div>`;
+  contentStage.innerHTML = `<div class="portfolio-hub"><header class="portfolio-heading"><p class="eyebrow"><span></span>CRIAÇÕES / LION</p><h1 tabindex="-1">Portfólio</h1><p>Três universos. A mesma vontade de criar.<br>Escolha um xatspace e entre na experiência.</p></header><div class="portfolio-grid">${xatspaceProjects.map(project => `<article class="portfolio-card"><div class="portfolio-art"><img src="${project.image}" alt="" loading="lazy"><span>${project.category}</span></div><div class="portfolio-copy"><h2>${project.title}</h2><p>${project.description}</p><div class="portfolio-actions"><button type="button" data-preview="${project.id}" aria-label="Explorar ${project.title}">Explorar <span aria-hidden="true">→</span></button><a href="https://lionmago.github.io/Lion17767/portfolio-embed.html?space=${project.id}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${project.title} em outra aba">Abrir em outra aba ↗</a></div></div></article>`).join('')}</div><p class="portfolio-note">Criado por Lion · Escolha um universo, descubra cada detalhe.</p></div>`;
   contentStage.querySelector('h1').focus({ preventScroll: true });
   contentStage.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => {
     const project = xatspaceProjects.find(item => item.id === button.dataset.preview);
@@ -444,7 +449,7 @@ function renderPortfolio() {
     portfolioDialog.querySelector('h2').textContent = project.title;
     const frame = document.createElement('iframe');
     frame.title = `Xatspace ${project.title}`;
-    frame.src = `portfolio/${project.id}/index.html`;
+    frame.src = `https://lionmago.github.io/Lion17767/portfolio-embed.html?space=${project.id}`;
     frame.allow = 'autoplay; fullscreen; picture-in-picture';
     frame.setAttribute('allowfullscreen', '');
     portfolioDialog.querySelector('.portfolio-frame').replaceChildren(frame);

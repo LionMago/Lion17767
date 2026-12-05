@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020604">
+  <title>Xatspace do portfólio — Lion</title>
+  <style>
+    :root{--crop-top:56px;color-scheme:dark;background:#020604}
+    :root[data-space="game-of-thrones"]{--crop-top:88px}
+    html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden;background:#020604}
+    #space-frame{position:fixed;top:calc(-1 * var(--crop-top));left:0;display:block;width:100%;height:calc(100dvh + var(--crop-top));border:0;background:#020604;clip-path:inset(var(--crop-top) 0 0 0)}
+    @media(max-width:900px){:root[data-space="emerald"],:root[data-space="luks"]{--crop-top:48px}}
+    @media(max-width:620px){:root[data-space="luks"]{--crop-top:44px}}
+  </style>
+</head>
+<body>
+  <iframe id="space-frame" title="Xatspace do portfólio" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  <script>
+    (()=>{
+      const spaces={emerald:{path:"emerald",title:"Lion Emerald"},luks:{path:"luks",title:"LUKZ Anime"},"game-of-thrones":{path:"game-of-thrones",title:"Game of Thrones"}};
+      const id=new URLSearchParams(location.search).get("space");
+      const space=spaces[id];
+      if(!space){document.title="Xatspace indisponível";document.body.textContent="Este xatspace não está disponível.";return;}
+      document.documentElement.dataset.space=id;
+      document.title=space.title+" — Xatspace";
+      const frame=document.getElementById("space-frame");
+      frame.title=space.title+" — xatspace";
+      frame.src="https://roots-system-reggae.dokaoefrt.chatgpt.site/portfolio/"+space.path+"/index.html";
+    })();
+  </script>
+</body>
+</html>

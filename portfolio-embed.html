@@ -18,7 +18,7 @@
   <iframe id="space-frame" title="Xatspace do portfólio" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
   <script>
     (()=>{
-      const spaces={emerald:{path:"emerald",title:"Lion Emerald"},luks:{path:"luks",title:"LUKZ Anime"},"game-of-thrones":{path:"game-of-thrones",title:"Game of Thrones"}};
+      const spaces={emerald:{src:"https://roots-system-reggae.dokaoefrt.chatgpt.site/portfolio/emerald/index.html",title:"Lion Emerald"},luks:{src:"https://lionmago.github.io/Lion17767/portfolio/luks/index.html",title:"Lion 17767"},"game-of-thrones":{src:"https://lionmago.github.io/Lion17767/portfolio/game-of-thrones/index.html",title:"Game of Thrones"}};
       const id=new URLSearchParams(location.search).get("space");
       const space=spaces[id];
       if(!space){document.title="Xatspace indisponível";document.body.textContent="Este xatspace não está disponível.";return;}
@@ -26,7 +26,7 @@
       document.title=space.title+" — Xatspace";
       const frame=document.getElementById("space-frame");
       frame.title=space.title+" — xatspace";
-      frame.src="https://roots-system-reggae.dokaoefrt.chatgpt.site/portfolio/"+space.path+"/index.html";
+      frame.src=space.src;
     })();
   </script>
 </body>
